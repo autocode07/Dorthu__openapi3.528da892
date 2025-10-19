@@ -481,52 +481,6 @@ class Map(dict):
     """
     __slots__ = ['dct', 'path', 'raw_element', '_root']
 
-    def __init__(self, path, raw_element, object_types, root):
-        """
-        Creates a dict containing the parsed objects from the raw element
-
-        :param path: The path to this Map in the spec.
-        :type path: list
-        :param raw_element: The raw spec data for this map.  The keys must all
-                            be strings.
-        :type raw_element: dict
-        :param object_types: A list of strings accepted by
-                             :any:`ObjectBase.get_object_type`, or the python
-                             types to parse.
-        :type object_types: list[str or Type]
-        """
-        self.path = path
-        self.raw_element = raw_element
-        self._root = root
-
-        python_types = []
-        dct = {}
-
-        for t in object_types:
-            if isinstance(t, str):
-                python_types.append(ObjectBase.get_object_type(t))
-            else:
-                python_types.append(t)
-
-        for k, v in self.raw_element.items():
-            found_type = False
-
-            for t in python_types:
-                if issubclass(t, ObjectBase) and t.can_parse(v):
-                    dct[k] = t(path + [k], v, self._root)
-                    found_type = True
-                elif isinstance(v, t):
-                    dct[k] = v
-                    found_type = True
-
-            if not found_type:
-                raise SpecError('Expected {}.{} to be one of [{}], but found {}'.format(
-                    '.'.join(path), k, object_types, v),
-                    path=self.path,
-                    element=self)
-
-        self.update(dct)
-
     def _resolve_references(self):
         """
         This has been added to allow propagation of reference resolution as defined
