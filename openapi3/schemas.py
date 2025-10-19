@@ -239,8 +239,5 @@ class Model:
         return str(dict(self))
 
     def __iter__(self):
-        for s in self.__slots__:
-            if s.startswith('_'):
-                continue
-            yield s, getattr(self, s)
-        return
+        """TODO: Implement this function"""
+        return iter(self._raw_data.keys())
