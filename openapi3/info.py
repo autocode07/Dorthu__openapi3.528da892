@@ -1,26 +1,16 @@
 from .object_base import ObjectBase
 
 
-class Info(ObjectBase):
+def _parse_data(self):
     """
-    An OpenAPI Info object, as defined in `the spec`_.
-
-    .. _the spec: https://github.com/OAI/OpenAPI-Specification/blob/master/versions/3.0.1.md#infoObject
+    Implementation of :any:`ObjectBase._parse_data`
     """
-    __slots__ = ['title', 'description', 'termsOfService', 'contact',
-                 'license', 'version']
-    required_fields = ['title', 'version']
-
-    def _parse_data(self):
-        """
-        Implementation of :any:`ObjectBase._parse_data`
-        """
-        self.contact        = self._get('contact', 'Contact')
-        self.description    = self._get('description', str)
-        self.license        = self._get('license', 'License')
-        self.termsOfService = self._get('termsOfService', str)
-        self.title          = self._get('title', str)
-        self.version        = self._get('version', str)
+    self.title = self._get('title', str)
+    self.description = self._get('description', str)
+    self.termsOfService = self._get('termsOfService', str)
+    self.contact = self._get('contact', Contact)
+    self.license = self._get('license', License)
+    self.version = self._get('version', str)
 
 
 class Contact(ObjectBase):
