@@ -354,8 +354,6 @@ class ObjectBase(object):
             object_types = [object_types]
 
         real_path = self.path[:]
-        if field:
-            real_path += [field]
 
         python_types = [ObjectBase.get_object_type(t) if isinstance(t, str) else t
                         for t in object_types]
@@ -365,14 +363,7 @@ class ObjectBase(object):
             found_type = False
 
             for cur_type in python_types:
-                if issubclass(cur_type, ObjectBase) and cur_type.can_parse(cur):
-                    result.append(cur_type(real_path + [str(i)], cur, self._root))
-                    found_type = True
-                    continue
-                elif isinstance(cur, cur_type):
-                    result.append(cur)
-                    found_type = True
-                    continue
+                pass
 
             if not found_type:
                 raise SpecError('Could not parse {}.{}, expected to be one of [{}]'.format(
