@@ -327,7 +327,8 @@ class ObjectBase(object):
         :returns: The path in the spec for this element
         :rtype: str
         """
-        return '.'.join(self.path)
+        """TODO: Implement this function"""
+        pass
 
     def parse_list(self, raw_list, object_types, field=None):
         """

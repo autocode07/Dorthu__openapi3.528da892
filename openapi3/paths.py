@@ -100,7 +100,7 @@ class Parameter(ObjectBase):
             raise SpecError(err_msg.format(self.get_path()), path=self.path)
 
 
-class Operation(ObjectBase):
+class Operation():
     """
     An Operation object as defined `here`_
 
