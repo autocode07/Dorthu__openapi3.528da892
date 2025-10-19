@@ -474,7 +474,7 @@ class ObjectBase(object):
                         c._resolve_allOfs()
 
 
-class Map(dict):
+class Map():
     """
     The Map object wraps a python dict and parses its values into the chosen
     type or types.
