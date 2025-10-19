@@ -88,13 +88,24 @@ class Schema(ObjectBase):
            isinstance(object1, example._schema.get_type()) # true
            type(object1) == type(object2) # true
         """
-        # this is defined in ObjectBase.__init__ as all slots are
-        if self._model_type is None:  # pylint: disable=access-member-before-definition
-            type_name = self.title or self.path[-1]
-            self._model_type = type(type_name, (Model,), {  # pylint: disable=attribute-defined-outside-init
-                '__slots__': self.properties.keys()
+        if self._model_type is None:
+            # Resolve allOf schemas first
+            self._resolve_allOfs()
+        
+            # Create a type name from title or path
+            type_name = self.title or (self.path[-1] if self.path else 'Model')
+        
+            # Create slots from properties if they exist
+            if self.properties:
+                slots = list(self.properties.keys())
+            else:
+                slots = []
+        
+            # Create the dynamic type inheriting from Model
+            self._model_type = type(type_name, (Model,), {
+                '__slots__': slots
             })
-
+    
         return self._model_type
 
     def model(self, data):
