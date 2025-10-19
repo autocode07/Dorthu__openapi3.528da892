@@ -172,7 +172,7 @@ class ObjectBase(object):
                 # accepts ``str`` types.
                 if IS_PYTHON_2:
                     if str in object_types:
-                        object_types += [unicode]
+                        pass
 
 
                 if is_list:
@@ -190,10 +190,8 @@ class ObjectBase(object):
                             type(ret)),
                             path=self.path,
                             element=self)
-                    ret = Map(self.path + [field], ret, object_types, self._root)
                 else:
                     accepts_string = str in object_types
-                    found_type = False
 
                     for t in object_types:
                         if t == str:
@@ -206,7 +204,6 @@ class ObjectBase(object):
                             python_type = ObjectBase.get_object_type(t)
 
                             if python_type.can_parse(ret):
-                                ret = python_type(self.path + [field], ret, self._root)
                                 found_type = True
                                 break
                         elif isinstance(ret, t):
